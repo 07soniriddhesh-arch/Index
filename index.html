@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhvanuu's Valentine Adventure 💕</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin:0;
+    background: linear-gradient(-45deg,#ff4081,#e91e63,#f06292,#ffc1e3);
+    background-size:400% 400%;
+    animation: bg 10s infinite alternate;
+    overflow:hidden;
+}
+@keyframes bg {
+    0%{background-position:0%}
+    100%{background-position:100%}
+}
+
+.screen {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+}
+.hidden{display:none;}
+
+.title {
+    font-family:'Dancing Script';
+    font-size:3.5rem;
+    color:white;
+}
+
+.btn {
+    padding:15px 30px;
+    border:none;
+    border-radius:25px;
+    background:#ff4081;
+    color:white;
+    font-size:1.2rem;
+    cursor:pointer;
+    margin:10px;
+}
+
+.memory-card {
+    background:rgba(255,255,255,0.2);
+    padding:15px;
+    margin:10px;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.quiz-options button {
+    display:block;
+    width:100%;
+    margin:10px;
+    padding:10px;
+}
+
+.firework {
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<div id="fireworks"></div>
+
+<!-- Screen 1 -->
+<div id="s1" class="screen">
+    <h1 class="title">💕 Dhvanuu 💕</h1>
+    <button class="btn" onclick="go('s2')">Start</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="s2" class="screen hidden">
+    <h1 class="title">Our Story 💖</h1>
+    <p style="color:white;">Since 13 Feb 2024 💕</p>
+    <button class="btn" onclick="go('s3')">Next</button>
+</div>
+
+<!-- Screen 3 -->
+<div id="s3" class="screen hidden">
+    <h1 class="title">Memories 💭</h1>
+    <div class="memory-card" onclick="alert('First Meet 💖')">First Meet</div>
+    <div class="memory-card" onclick="alert('First Date 🌅')">First Date</div>
+    <button class="btn" onclick="go('s4')">Quiz</button>
+</div>
+
+<!-- Screen 4 QUIZ -->
+<div id="s4" class="screen hidden">
+    <h1 class="title">Love Quiz 💕</h1>
+
+    <h3 id="q"></h3>
+    <div class="quiz-options">
+        <button onclick="ans(0)" id="o0"></button>
+        <button onclick="ans(1)" id="o1"></button>
+        <button onclick="ans(2)" id="o2"></button>
+    </div>
+
+    <p id="fb"></p>
+</div>
+
+<!-- Screen 5 Proposal -->
+<div id="s5" class="screen hidden">
+    <h1 class="title">Will You Be Mine? 💍</h1>
+    <button class="btn" onclick="yes()">YES 💖</button>
+    <button class="btn" onclick="no()">Maybe 😘</button>
+</div>
+
+<!-- Final Letter -->
+<div id="final" class="screen hidden">
+    <h1 class="title">💌 My Love 💌</h1>
+    <p style="color:white; max-width:600px;">
+        The moment you said YES 💖<br><br>
+        You became my forever... my happiness... my everything. 💕<br><br>
+        I promise to love you, care for you, and stay with you always. 🌹<br><br>
+        I love you endlessly ❤️<br><br>
+        — Yours Forever 💍
+    </p>
+</div>
+
+<script>
+// Navigation
+function go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+
+    if(id==='s4'){ loadQ(); }
+}
+
+// QUIZ DATA
+const data=[
+{q:"When did we meet? 💕",o:["13 Feb 2024","14 Feb","Jan"],c:0},
+{q:"What I love most? 😍",o:["Smile","Voice","Everything"],c:2},
+{q:"Best date? 🌅",o:["Movie","Drive","With you"],c:2},
+];
+
+let i=0,score=0;
+
+function loadQ(){
+    document.getElementById('q').innerText=data[i].q;
+    document.getElementById('o0').innerText=data[i].o[0];
+    document.getElementById('o1').innerText=data[i].o[1];
+    document.getElementById('o2').innerText=data[i].o[2];
+}
+
+function ans(x){
+    if(x===data[i].c){
+        score++;
+        fb.innerText="💖 Correct!";
+    } else fb.innerText="🥰 Cute answer!";
+    
+    setTimeout(()=>{
+        i++;
+        fb.innerText="";
+        if(i<data.length) loadQ();
+        else go('s5');
+    },1000);
+}
+
+// Fireworks
+function fw(x,y){
+    for(let i=0;i<20;i++){
+        let d=document.createElement('div');
+        d.className='firework';
+        d.style.left=x+'px';
+        d.style.top=y+'px';
+        d.style.background='gold';
+
+        let a=Math.random()*6.28;
+        let dist=Math.random()*100;
+
+        d.animate([
+            {transform:'translate(0,0)',opacity:1},
+            {transform:`translate(${Math.cos(a)*dist}px,${Math.sin(a)*dist}px)`,opacity:0}
+        ],{duration:1000});
+
+        document.body.appendChild(d);
+        setTimeout(()=>d.remove(),1000);
+    }
+}
+
+// YES
+function yes(){
+    for(let i=0;i<8;i++){
+        setTimeout(()=>fw(Math.random()*window.innerWidth,Math.random()*window.innerHeight),i*300);
+    }
+    setTimeout(()=>go('final'),1500);
+}
+
+// NO
+function no(){
+    alert("😏 Try YES again 💕");
+}
+</script>
+
+</body>
+</html>
